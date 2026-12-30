@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Archive - Nikhil Jangid (Year in Code)</title>
+  <style>
+    :root {
+      --bg: #05070b;
+      --panel: #0e131d;
+      --panel-2: #141b29;
+      --border: #202a3d;
+      --text: #f4f7fc;
+      --muted: #8f9db5;
+      --cyan: #00e5ff;
+      --gold: #ffd43b;
+      --violet: #a78bfa;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(0, 229, 255, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 90% 10%, rgba(167, 139, 250, 0.14), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 72px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 16px 0 12px;
+    }
+    .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 0 28px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .stat .num { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+    .stat .lbl { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 18px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.tab {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    button.tab.active {
+      background: var(--cyan);
+      color: #021015;
+      border-color: var(--cyan);
+    }
+    input.search {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      min-width: 220px;
+      font-size: 0.9rem;
+    }
+    .timeline { display: grid; gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(0, 229, 255, 0.45); }
+    .date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--cyan); font-size: 0.85rem; }
+    .title { font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; }
+    .detail { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .ai-box {
+      margin-top: 34px;
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.06), rgba(167, 139, 250, 0.06));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .ai-box h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .ai-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+    .ai-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ai-row input {
+      flex: 1;
+      min-width: 220px;
+      background: #080b12;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    button.primary {
+      background: var(--cyan);
+      color: #021015;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .answer {
+      margin-top: 14px;
+      background: #080b12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      min-height: 54px;
+    }
+    footer {
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 720px) {
+      .card { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">DEV New Year Challenge - 2026 Archive</span>
+    <h1>My <span class="grad">2026 Year in Code</span></h1>
+    <p class="lead">An interactive archive of what I built, shipped, graduated from, and merged in 2026: real GitHub contributions, open-source milestones, and products built by <strong>Nikhil Jangid</strong> in Jaipur, India.</p>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="controls">
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="search" type="search" placeholder="Search milestones..." />
+    </section>
+
+    <section class="timeline" id="timeline"></section>
+
+    <section class="ai-box">
+      <h2>Ask My 2026 Archive (Powered by Google Gemini API)</h2>
+      <p>Enter any question about my 2026 milestones. Runs directly in the browser with an optional Gemini API key (never stored or sent to any third party), with an instant offline summary mode if no key is provided.</p>
+      <div class="ai-row">
+        <input id="question" type="text" value="What were the 3 biggest engineering wins of my 2026?" />
+        <input id="geminiKey" type="password" placeholder="Optional Gemini API key (AIza...)" style="max-width: 260px;" />
+        <button class="primary" id="askBtn">Generate Recap</button>
+        <button class="ghost" id="storyBtn">2027 Focus</button>
+      </div>
+      <div class="answer" id="answer">Click "Generate Recap" to synthesize this 2026 archive.</div>
+    </section>
+
+    <footer>
+      <span>Built by <a href="https://github.com/nikhiljangid120">nikhiljangid120</a> - <a href="https://www.nikhiljangid.tech/">nikhiljangid.tech</a></span>
+      <span>MIT License - Flagship repo: <a href="https://github.com/nikhiljangid120/nj-studio">NJ Studio v1.1.0</a></span>
+    </footer>
+  </main>
+
+  <script>
+    let archive = null;
+    let activeCat = 'All';
+
+    function renderStats(d) {
+      const items = [
+        [d.contributions_2026.toLocaleString() + '+', 'GitHub Contributions (2026)', 'var(--cyan)'],
+        [d.merged_external_prs, 'Merged External OSS PRs', 'var(--gold)'],
+        [d.nj_studio_contributors + '/20', 'NJ Studio External Contributors', 'var(--violet)'],
+        [d.nj_studio_forks, 'NJ Studio Forks', 'var(--green)'],
+        [d.public_repos, 'Public Repositories', 'var(--cyan)'],
+      ];
+      document.getElementById('stats').innerHTML = items.map(([num, lbl, color]) => `
+        <div class="stat">
+          <div class="num" style="color:${color}">${num}</div>
+          <div class="lbl">${lbl}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderTabs() {
+      const cats = ['All', 'Open Source', 'Products', 'Milestones'];
+      const el = document.getElementById('tabs');
+      el.innerHTML = '';
+      cats.forEach((c) => {
+        const b = document.createElement('button');
+        b.className = 'tab' + (c === activeCat ? ' active' : '');
+        b.textContent = c;
+        b.onclick = () => { activeCat = c; renderTabs(); renderTimeline(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderTimeline() {
+      if (!archive) return;
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const filtered = archive.milestones.filter((m) => {
+        const okCat = activeCat === 'All' || m.category === activeCat;
+        const okQ = !q || (m.title + ' ' + m.detail + ' ' + m.metric).toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      document.getElementById('timeline').innerHTML = filtered.map((m) => `
+        <article class="card">
+          <div class="date">${m.date}</div>
+          <div>
+            <h3 class="title">${m.title}</h3>
+            <p class="detail">${m.detail}</p>
+          </div>
+          <span class="tag">${m.metric}</span>
+        </article>
+      `).join('') || '<p style="color:var(--muted)">No matching milestones.</p>';
+    }
+
+    function offlineRecap(question) {
+      const q = question.toLowerCase();
+      if (q.includes('2027') || q.includes('next')) {
+        return [
+          '2027 Focus (from the 2026 trajectory):',
+          '1. Take NJ Studio from 13 to 20+ unique external contributors and grow organic GitHub stars.',
+          '2. Turn the live n8n + Apify and Remotion automation workflows into repeatable client revenue.',
+          '3. Keep contributing high-signal fixes to production Python, TypeScript, and compiler repositories.'
+        ].join('\n');
+      }
+      return [
+        'Top 3 Engineering Wins of 2026:',
+        `1. Open Source Momentum: ${archive.merged_external_prs} merged external PRs (including 17/17 merged on DiegoCraft26/blood-bindgen, plus active PRs across Trilium, flask-admin, vyper, AIOStreams, and stagehand).`,
+        `2. Open-Sourced NJ Studio v1.1.0: 16 MIT agent skills for Remotion/Whisper/FFmpeg vertical video, an interactive 60fps timing sandbox, ${archive.nj_studio_contributors} unique external contributors, and ${archive.nj_studio_forks} forks.`,
+        '3. Shipped Real Systems: Graduated B.Tech CSE (8.48 CGPA), joined Gravity as a Software Engineering Intern, shipped claude-switch CLI (+1,285-upvote issue), and launched an automated n8n + Apify outreach workflow.'
+      ].join('\n');
+    }
+
+    async function askArchive(customQuestion) {
+      const q = customQuestion || document.getElementById('question').value.trim();
+      const key = document.getElementById('geminiKey').value.trim();
+      const ansEl = document.getElementById('answer');
+      if (!q) return;
+      if (!key) {
+        ansEl.textContent = offlineRecap(q);
+        return;
+      }
+      ansEl.textContent = 'Asking Gemini...';
+      try {
+        const prompt = `You are summarizing Nikhil Jangid's verified 2026 engineering archive. Use ONLY these facts (never invent numbers): ${JSON.stringify(archive)}\n\nQuestion: ${q}\nReply concisely in plain text without em dashes.`;
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+        });
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        ansEl.textContent = text || offlineRecap(q);
+      } catch {
+        ansEl.textContent = offlineRecap(q) + '\n\n(Gemini API request failed; showing offline archive recap.)';
+      }
+    }
+
+    document.getElementById('search').addEventListener('input', renderTimeline);
+    document.getElementById('askBtn').addEventListener('click', () => askArchive());
+    document.getElementById('storyBtn').addEventListener('click', () => {
+      document.getElementById('question').value = 'What should my 2027 goals be based on this 2026 archive?';
+      askArchive('What should my 2027 goals be based on this 2026 archive?');
+    });
+
+    fetch('./archive-data.json')
+      .then((r) => r.json())
+      .then((d) => {
+        archive = d;
+        renderStats(d);
+        renderTabs();
+        renderTimeline();
+      });
+  </script>
+</body>
+</html>

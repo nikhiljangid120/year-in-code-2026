@@ -1,0 +1,71 @@
+{
+  "login": "nikhiljangid120",
+  "name": "Nikhil Jangid",
+  "location": "Jaipur, India",
+  "contributions_2026": 3370,
+  "merged_external_prs": 33,
+  "nj_studio_forks": 14,
+  "nj_studio_stars": 0,
+  "nj_studio_contributors": 13,
+  "nj_studio_skills": 16,
+  "public_repos": 131,
+  "dev_followers": 661,
+  "milestones": [
+    {
+      "date": "2026-01",
+      "category": "Milestones",
+      "title": "Started 2026 Building Daily",
+      "detail": "Consistent GitHub activity across full-stack TypeScript, Python, and AI systems.",
+      "metric": "3,370 commits in 2026"
+    },
+    {
+      "date": "2026-05",
+      "category": "Milestones",
+      "title": "Graduated B.Tech CSE (8.48 CGPA)",
+      "detail": "Completed degree at Amity University Rajasthan while shipping real products and solving 400+ DSA problems in C++.",
+      "metric": "8.48 CGPA"
+    },
+    {
+      "date": "2026-08",
+      "category": "Products",
+      "title": "Scaled Flyeng Career & RAG Chatbot",
+      "detail": "Built full-stack AI career guidance workflows and end-to-end document retrieval pipelines.",
+      "metric": "Next.js + Postgres + AI"
+    },
+    {
+      "date": "2026-12",
+      "category": "Milestones",
+      "title": "Software Engineering Intern at Gravity",
+      "detail": "Shipping production backend and AI systems work while contributing to open source nightly.",
+      "metric": "Current Role"
+    },
+    {
+      "date": "2026-12",
+      "category": "Open Source",
+      "title": "Open-Sourced NJ Studio v1.1.0 (MIT)",
+      "detail": "16 MIT-licensed agent skills for Remotion Shorts, Whisper word-aligned captions, EBU R128 mastering, and an interactive 60fps Phrasing Sandbox.",
+      "metric": "13 contributors, 14 forks"
+    },
+    {
+      "date": "2026-12",
+      "category": "Open Source",
+      "title": "Shipped claude-switch CLI",
+      "detail": "Zero-dependency local profile switcher built directly from +1,285 upvotes on anthropics/claude-code#18435.",
+      "metric": "MIT + Node 18/20/22 CI"
+    },
+    {
+      "date": "2026-12",
+      "category": "Open Source",
+      "title": "33 Merged External OSS PRs",
+      "detail": "17/17 merged on DiegoCraft26/blood-bindgen plus VideoLingo, Zorv, predict-then-compile, and active PRs in Trilium (39.7k), flask-admin (6k), vyper (5.2k), AIOStreams (3.6k), and stagehand (YC W24).",
+      "metric": "33 merged PRs"
+    },
+    {
+      "date": "2026-12",
+      "category": "Products",
+      "title": "Launched Automated Lead-Gen & Video Outreach",
+      "detail": "Built an n8n + Apify pipeline, pulled real Google Maps samples, and sent 33 personalized outreach emails with bounce/opt-out tracking.",
+      "metric": "33 clean sends"
+    }
+  ]
+}
