@@ -6,7 +6,7 @@ Deadline: **January 17, 2027** | Required tag: `#newyearchallenge` | You can sub
 
 ## Submission 1: Build Your 2026 Archive (+ Best use of Google AI!)
 
-**Title:** `I Built an Interactive 2026 Year-in-Code Archive Powered by Gemini API (3,370+ Commits, 33 Merged OSS PRs)`
+**Title:** `I Built an Interactive 2026 Year-in-Code Archive Powered by Gemini API (3,411+ Commits, 33 Merged OSS PRs)`
 **Tags:** `newyearchallenge`, `devchallenge`, `opensource`, `gemini`
 
 ```markdown
@@ -22,7 +22,7 @@ Rather than a static screenshot dump, you can filter by `Open Source`, `Products
 - **Repository (MIT):** https://github.com/nikhiljangid120/year-in-code-2026
 
 ## Highlights From My 2026
-- **3,370+ GitHub contributions** and **400+ DSA problems** in C++
+- **3,411+ GitHub contributions** and **400+ DSA problems** in C++
 - **Graduated B.Tech CSE** (8.48 CGPA) from Amity University Rajasthan and joined **Gravity** as a Software Engineering Intern
 - **33 merged external open-source PRs** (including 17/17 merged on `DiegoCraft26/blood-bindgen`, plus `VideoLingo`, `Zorv`, `predict-then-compile`, and active PRs in `TriliumNext/Trilium`, `pallets-eco/flask-admin`, `vyperlang/vyper`, `Viren070/AIOStreams`, and `browserbase/stagehand`)
 - **Open-sourced NJ Studio v1.1.0 (MIT)**: 16 agent skills for Remotion Shorts, Whisper word-aligned captions, EBU R128 mastering, and an interactive 60fps Phrasing Sandbox (already at **13 external contributors** and **14 forks**)
@@ -47,7 +47,7 @@ Building a personal archive from real JSON data forces honesty: every metric has
 
 2026 was the year I stopped treating software engineering as a collection of tutorials and started shipping things other people actually use and review.
 
-I graduated with my B.Tech in CSE (8.48 CGPA), joined **Gravity** as a Software Engineering Intern, pushed over **3,370 contributions** on GitHub, merged **33 external open-source PRs**, and open-sourced **[NJ Studio](https://github.com/nikhiljangid120/nj-studio)** (now at **16 MIT agent skills**, **13 external contributors**, and **14 forks**).
+I graduated with my B.Tech in CSE (8.48 CGPA), joined **Gravity** as a Software Engineering Intern, pushed over **3,411 contributions** on GitHub, merged **33 external open-source PRs**, and open-sourced **[NJ Studio](https://github.com/nikhiljangid120/nj-studio)** (now at **16 MIT agent skills**, **13 external contributors**, and **14 forks**).
 
 Here are my concrete, measurable goals for **2027**:
 
